@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTC | Hanuman Tiffin Center</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fffaf2;
+    color: #34372f;
+}
+
+header {
+    background: white;
+    padding: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    color: #557b5b;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #34372f;
+    margin: 8px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #557b5b;
+}
+
+select {
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+    background: #e8f1e5;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #557b5b;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #557b5b;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin: 5px;
+}
+
+section {
+    padding: 55px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h2 {
+    color: #557b5b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.menu-buttons {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.menu-buttons button {
+    padding: 12px 25px;
+    margin: 5px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: #e8f1e5;
+    font-weight: bold;
+}
+
+.menu-buttons button.active {
+    background: #557b5b;
+    color: white;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.food-card .food-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+.food-card h3 {
+    margin-bottom: 10px;
+}
+
+.food-card p {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #557b5b;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+.features {
+    background: #f0f5ec;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.feature h3 {
+    margin: 12px 0;
+    color: #557b5b;
+}
+
+.about-box {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    line-height: 1.8;
+}
+
+.info a {
+    color: #557b5b;
+    font-weight: bold;
+}
+
+.login-section {
+    background: #e8f1e5;
+}
+
+.login-box {
+    max-width: 420px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.login-box label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 18px;
+}
+
+footer {
+    background: #e6eee1;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.chat-button {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #557b5b;
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.chat-box {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 85px;
+    width: 320px;
+    height: 380px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #999;
+    overflow: hidden;
+    z-index: 20;
+}
+
+.chat-header {
+    background: #e8f1e5;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.chat-body {
+    height: 270px;
+    padding: 12px;
+    overflow-y: auto;
+}
+
+.chat-form {
+    display: flex;
+    padding: 8px;
+    gap: 5px;
+}
+
+.chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
+
+.chat-form button {
+    background: #557b5b;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+@media(max-width: 750px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+}
+
+@media(max-width: 420px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">HTC</div>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#login">Login</a>
+    </div>
+
+    <select onchange="setLanguage(this.value)">
+        <option value="en">English</option>
+        <option value="te">తెలుగు</option>
+        <option value="hi">हिन्दी</option>
+    </select>
+</nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <h1 data-en="Welcome to Hanuman Tiffin Center"
+        data-te="హనుమాన్ టిఫిన్ సెంటర్‌కు స్వాగతం"
+        data-hi="हनुमान टिफिन सेंटर में आपका स्वागत है">
+        Welcome to Hanuman Tiffin Center
+    </h1>
+
+    <p data-en="Fresh, tasty and homely food for everyone!"
+       data-te="అందరికీ తాజా, రుచికరమైన ఇంటి భోజనం!"
+       data-hi="सबके लिए ताज़ा और स्वादिष्ट खाना!">
+       Fresh, tasty and homely food for everyone!
+    </p>
+
+    <a href="#menu" class="btn">View Our Menu</a>
+    <a href="tel:8978308244" class="btn">Call Now</a>
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+<div class="container">
+
+<div class="heading">
+    <h2>Our Menu</h2>
+    <p>Choose your favourite food!</p>
+</div>
+
+<div class="menu-buttons">
+    <button id="morningBtn" class="active"
+        onclick="showMenu('morning')">Morning Menu</button>
+
+    <button id="eveningBtn"
+        onclick="showMenu('evening')">Evening Menu</button>
+</div>
+
+<div id="morningMenu" class="menu-grid">
+
+    <div class="food-card">
+        <div class="food-icon">🥞</div>
+        <h3>Idly</h3>
+        <p>Soft and delicious idly.</p>
+        <div class="price">Plate Tiffin ₹35</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">🍩</div>
+        <h3>Mysore Bonda</h3>
+        <p>Crispy and tasty bonda.</p>
+        <div class="price">Plate Tiffin ₹35</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">🫓</div>
+        <h3>Puri</h3>
+        <p>Fresh and hot puri.</p>
+        <div class="price">Plate Tiffin ₹35</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">🍘</div>
+        <h3>Wada</h3>
+        <p>Traditional South Indian wada.</p>
+        <div class="price">Plate Tiffin ₹35</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">☕</div>
+        <h3>Tea</h3>
+        <p>Hot refreshing tea.</p>
+        <div class="price">₹10</div>
+    </div>
+
+</div>
+
+<div id="eveningMenu" class="menu-grid hidden">
+
+    <div class="food-card">
+        <div class="food-icon">🌶️</div>
+        <h3>Mirchi</h3>
+        <p>Spicy evening snack.</p>
+        <div class="price">Ask at counter</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">☕</div>
+        <h3>Tea</h3>
+        <p>Hot refreshing tea.</p>
+        <div class="price">₹10</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">🍘</div>
+        <h3>Punugulu</h3>
+        <p>Crispy evening bites.</p>
+        <div class="price">Ask at counter</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">🥪</div>
+        <h3>Bread Sandwich</h3>
+        <p>Fresh sandwich snack.</p>
+        <div class="price">Ask at counter</div>
+    </div>
+
+    <div class="food-card">
+        <div class="food-icon">🥟</div>
+        <h3>Pakodi</h3>
+        <p>Crunchy evening snack.</p>
+        <div class="price">Ask at counter</div>
+    </div>
+
+</div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+<div class="container">
+
+<div class="heading">
+    <h2>Why Visit Us?</h2>
+</div>
+
+<div class="feature-grid">
+
+    <div class="feature">
+        <div class="food-icon">🍽️</div>
+        <h3>Fresh Tiffins</h3>
+        <p>Fresh morning breakfast.</p>
+    </div>
+
+    <div class="feature">
+        <div class="food-icon">🌆</div>
+        <h3>Evening Snacks</h3>
+        <p>Tasty snacks and hot tea.</p>
+    </div>
+
+    <div class="feature">
+        <div class="food-icon">🤝</div>
+        <h3>Friendly Service</h3>
+        <p>Welcoming neighbourhood service.</p>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+<div class="heading">
+    <h2>About Us</h2>
+</div>
+
+<div class="about-box">
+    <h2>Hanuman Tiffin Center</h2>
+
+    <p>
+        Hanuman Tiffin Center is located near Hanuman Temple,
+        Agraharam. We serve morning tiffins and evening snacks
+        to our local community.
+    </p>
+
+    <p><strong>Owners:</strong>
+        Pendyala Prakash & Haritha
+    </p>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+<div class="heading">
+    <h2>Contact Us</h2>
+</div>
+
+<div class="contact-grid">
+
+    <div class="info">
+        <h3>📞 Phone Number</h3>
+        <p>
+            <a href="tel:8978308244">8978308244</a>
+        </p>
+
+        <a class="btn"
+           href="https://wa.me/918978308244"
+           target="_blank">
+           WhatsApp Us
+        </a>
+    </div>
+
+    <div class="info">
+        <h3>📍 Address</h3>
+        <p>
+            Near Hanuman Temple,<br>
+            Agraharam,<br>
+            Rajanna Siricilla District,<br>
+            Telangana, India.
+        </p>
+    </div>
+
+</div>
+
+</div>
+</section>
+
+<!-- LOCATION -->
+
+<section class="features">
+<div class="container">
+
+<div class="heading">
+    <h2>Our Location</h2>
+</div>
+
+<div class="about-box">
+    <p>
+        Visit Hanuman Tiffin Center near Hanuman Temple,
+        Agraharam.
+    </p>
+
+    <a class="btn"
+       href="https://www.google.com/maps/search/?api=1&query=Hanuman+Temple+Agraharam+Rajanna+Siricilla+Telangana"
+       target="_blank">
+       Open Google Maps
+    </a>
+</div>
+
+</div>
+</section>
+
+<!-- LOGIN -->
+
+<section class="login-section" id="login">
+<div class="container">
+
+<div class="heading">
+    <h2>Customer Login</h2>
+</div>
+
+<form class="login-box" onsubmit="demoLogin(event)">
+
+    <label>Your Name</label>
+    <input type="text" id="customerName"
+           placeholder="Enter your name" required>
+
+    <label>Mobile Number</label>
+    <input type="tel" id="customerPhone"
+           placeholder="10-digit mobile number"
+           pattern="[0-9]{10}" required>
+
+    <button class="btn" type="submit">Login</button>
+
+    <p id="loginMessage"></p>
+
+</form>
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h3>HTC - Hanuman Tiffin Center</h3>
+    <p>Owners: Pendyala Prakash & Haritha</p>
+    <p>Phone: 8978308244</p>
+    <p>Agraharam, Telangana</p>
+    <p>© <span id="year"></span> HTC</p>
+</footer>
+
+<!-- CHATBOT -->
+
+<button class="chat-button" onclick="toggleChat()">💬</button>
+
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+        HTC Assistant
+        <span onclick="toggleChat()" style="float:right;cursor:pointer">✕</span>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+        <p>Hello! Welcome to HTC. Ask me about our menu, prices or location.</p>
+    </div>
+
+    <form class="chat-form" onsubmit="sendChat(event)">
+        <input id="chatInput" placeholder="Type your question">
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+<script>
+
+// Current Year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// Morning and Evening Menu
+function showMenu(type) {
+
+    document.getElementById("morningMenu")
+        .classList.toggle("hidden", type !== "morning");
+
+    document.getElementById("eveningMenu")
+        .classList.toggle("hidden", type !== "evening");
+
+    document.getElementById("morningBtn")
+        .classList.toggle("active", type === "morning");
+
+    document.getElementById("eveningBtn")
+        .classList.toggle("active", type === "evening");
+}
+
+// Language Selection
+function setLanguage(language) {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-" + language + "]")
+        .forEach(element => {
+            element.textContent =
+                element.getAttribute("data-" + language);
+        });
+}
+
+// Demo Login
+function demoLogin(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("customerName").value;
+
+    document.getElementById("loginMessage").textContent =
+        "Welcome " + name +
+        "! This is a demo login.";
+}
+
+// Chatbot
+function toggleChat() {
+
+    let chat = document.getElementById("chatBox");
+
+    chat.style.display =
+        chat.style.display === "block" ? "none" : "block";
+}
+
+function sendChat(event) {
+
+    event.preventDefault();
+
+    let input = document.getElementById("chatInput");
+
+    let question = input.value.trim().toLowerCase();
+
+    if (question === "") return;
+
+    let body = document.getElementById("chatBody");
+
+    let userMessage = document.createElement("p");
+
+    userMessage.textContent = "You: " + input.value;
+
+    body.appendChild(userMessage);
+
+    let answer = "";
+
+    if (question.includes("menu") ||
+        question.includes("food")) {
+
+        answer =
+        "Morning: Idly, Bonda, Puri, Wada and Tea. " +
+        "Evening: Mirchi, Punugulu, Sandwich, Pakodi and Tea.";
+
+    } else if (question.includes("price")) {
+
+        answer =
+        "Plate Tiffin ₹35. Tea ₹10. Ask at the counter for other prices.";
+
+    } else if (question.includes("phone") ||
+               question.includes("contact")) {
+
+        answer = "Call us at 8978308244.";
+
+    } else if (question.includes("location") ||
+               question.includes("address")) {
+
+        answer =
+        "We are near Hanuman Temple, Agraharam, Telangana.";
+
+    } else {
+
+        answer =
+        "Please ask about our menu, prices, phone number or location.";
+    }
+
+    let botMessage = document.createElement("p");
+
+    botMessage.textContent = "HTC Assistant: " + answer;
+
+    body.appendChild(botMessage);
+
+    input.value = "";
+
+    body.scrollTop = body.scrollHeight;
+}
+
+</script>
+
+</body>
+</html>
